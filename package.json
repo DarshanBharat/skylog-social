@@ -44,7 +44,7 @@
 		"@atproto/oauth-client-browser": "^0.5.8",
 		"drizzle-orm": "^0.45.3",
 		"howlongtobeat-core": "^1.1.1",
-		"ioredis": "^6.0.0",
+		"ioredis": "^6.2.0",
 		"pg": "^8.23.0"
 	},
 	"overrides": {
