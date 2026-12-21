@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.review",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A long-form game review authored by a SkyLog user.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["gameId", "body", "createdAt"],
+        "properties": {
+          "gameId": { "type": "string", "maxLength": 128 },
+          "title": { "type": "string", "maxLength": 120 },
+          "body": { "type": "string", "maxLength": 8000 },
+          "rating": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "spoilerLevel": {
+            "type": "string",
+            "knownValues": ["none", "spoiler", "major-spoiler", "ending-spoiler"]
+          },
+          "language": { "type": "string", "maxLength": 16 },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
+

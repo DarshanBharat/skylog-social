@@ -1,0 +1,26 @@
+[Unit]
+Description=Skylog Production Cluster Service
+After=network.target postgresql.service valkey.service redis.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/tracker
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=WEB_CONCURRENCY=2
+Environment=NODE_OPTIONS="--max-old-space-size=512"
+ExecStart=/usr/bin/node scripts/production-server.mjs
+Restart=always
+RestartSec=3
+
+# Resource & File limits
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skylog
+
+[Install]
+WantedBy=multi-user.target

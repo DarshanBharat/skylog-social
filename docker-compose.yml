@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:19-alpine
+    container_name: skylog-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: skylog
+      POSTGRES_USER: skylog_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skylog_user -d skylog"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: valkey/valkey:9-alpine
+    container_name: skylog-redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skylog-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgres://skylog_user:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/skylog
+      - REDIS_URL=redis://redis:6379
+      - WEB_CONCURRENCY=${WEB_CONCURRENCY:-2}
+      - POSTGRES_POOL_MAX=${POSTGRES_POOL_MAX:-5}
+      - POSTGRES_CONNECT_TIMEOUT_MS=${POSTGRES_CONNECT_TIMEOUT_MS:-5000}
+      - POSTGRES_STATEMENT_TIMEOUT_MS=${POSTGRES_STATEMENT_TIMEOUT_MS:-10000}
+      - POSTGRES_QUERY_TIMEOUT_MS=${POSTGRES_QUERY_TIMEOUT_MS:-12000}
+      - ATPROTO_SYNC_ENABLED=${ATPROTO_SYNC_ENABLED:-true}
+      - ATPROTO_SYNC_INTERVAL_MS=${ATPROTO_SYNC_INTERVAL_MS:-300000}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --header='X-Forwarded-Proto: https' -O /dev/null http://127.0.0.1:3000/api/time || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  postgres_data:
+  redis_data:

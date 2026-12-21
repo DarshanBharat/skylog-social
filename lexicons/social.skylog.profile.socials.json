@@ -1,0 +1,81 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.profile.socials",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Gaming handles and public contact points for a SkyLog profile.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Preferred display name for SkyLog-specific profile surfaces."
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 280,
+            "description": "Short SkyLog profile bio."
+          },
+          "discord": {
+            "type": "string",
+            "description": "Discord username or tag."
+          },
+          "psn": {
+            "type": "string",
+            "description": "PlayStation Network Online ID."
+          },
+          "xbox": {
+            "type": "string",
+            "description": "Xbox Live Gamertag."
+          },
+          "steam": {
+            "type": "string",
+            "description": "Steam username, profile ID, or full community URL."
+          },
+          "nintendo": {
+            "type": "string",
+            "description": "Nintendo Switch Friend Code."
+          },
+          "epic": {
+            "type": "string",
+            "description": "Epic Games Display Name."
+          },
+          "favoritePlatforms": {
+            "type": "array",
+            "description": "Optional list of the platforms the user plays most often.",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "maxLength": 10
+          },
+          "favoriteGenres": {
+            "type": "array",
+            "description": "Optional list of favorite genres for discovery and profile views.",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "maxLength": 10
+          },
+          "allowGroupInvites": {
+            "type": "boolean",
+            "description": "Whether the user is open to group or lobby invites."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
+

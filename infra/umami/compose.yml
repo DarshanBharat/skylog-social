@@ -1,0 +1,27 @@
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.4.0@sha256:85909afc45bdcda1917394594a087421fdbb05610fded0fa9f6fb861abb2f367
+    container_name: skylog-umami
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOSTNAME: 127.0.0.1
+      PORT: 3001
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=512
+      DISABLE_TELEMETRY: 1
+    mem_limit: 768m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:3001/api/heartbeat > /dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    stop_grace_period: 20s

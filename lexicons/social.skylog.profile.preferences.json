@@ -1,0 +1,48 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.profile.preferences",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "App-specific preferences for SkyLog behavior and default publishing settings.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "properties": {
+          "defaultLogVisibility": {
+            "type": "string",
+            "knownValues": ["public", "private", "followers"],
+            "description": "Default visibility for newly created game logs."
+          },
+          "crosspostByDefault": {
+            "type": "boolean",
+            "description": "Whether logs should be cross-posted to Bluesky by default."
+          },
+          "showSpoilerWarnings": {
+            "type": "boolean",
+            "description": "Whether spoiler-marked reviews should be hidden until revealed."
+          },
+          "allowFriendActivity": {
+            "type": "boolean",
+            "description": "Whether friends activity should be surfaced in the app view."
+          },
+          "favoritePlatforms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "maxLength": 10,
+            "description": "Preferred platforms used for discovery and filtering defaults."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Last preferences update timestamp."
+          }
+        }
+      }
+    }
+  }
+}
+

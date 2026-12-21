@@ -1,0 +1,27 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.group.message",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A chat message posted into a SkyLog group or lobby.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["groupUri", "text", "createdAt"],
+        "properties": {
+          "groupUri": { "type": "string", "format": "at-uri" },
+          "replyTo": { "type": "string", "format": "at-uri" },
+          "text": { "type": "string", "maxLength": 2000 },
+          "links": {
+            "type": "array",
+            "items": { "type": "string" },
+            "maxLength": 10
+          },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,25 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.report",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A user-submitted moderation report against content or an account.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["subjectType", "subjectId", "reason", "createdAt"],
+        "properties": {
+          "subjectType": { "type": "string", "maxLength": 64 },
+          "subjectId": { "type": "string", "maxLength": 255 },
+          "reportedUserDid": { "type": "string", "format": "did" },
+          "reason": { "type": "string", "maxLength": 64 },
+          "description": { "type": "string", "maxLength": 4000 },
+          "evidence": { "type": "unknown" },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}
+

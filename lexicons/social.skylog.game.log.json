@@ -1,0 +1,158 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.game.log",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A canonical structured record of a user's relationship to a game. This is the primary source of truth for SkyLog and can be transformed into Bluesky posts or app-view summaries.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "gameId",
+          "gameTitle",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "description": "The unique IGDB ID of the game."
+          },
+          "gameTitle": {
+            "type": "string",
+            "description": "The title of the game."
+          },
+          "gamePoster": {
+            "type": "string",
+            "description": "URL or identifier for the cover art image."
+          },
+          "status": {
+            "type": "string",
+            "knownValues": [
+              "playing",
+              "completed",
+              "dropped",
+              "backlog",
+              "wishlist"
+            ],
+            "description": "The user's current relationship with the game."
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Rating of the game on a 10-point scale (1-10)."
+          },
+          "review": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "Optional short review or comments about the game."
+          },
+          "spoiler": {
+            "type": "boolean",
+            "description": "Whether the review contains spoilers."
+          },
+          "completionDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The date the user completed the game, if applicable."
+          },
+          "startDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The date the user started the game, if applicable."
+          },
+          "endDate": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The date the user finished the game, if applicable."
+          },
+          "hoursPlayed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The number of hours the user has played this game."
+          },
+          "platform": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "The platform this log primarily refers to, such as PC, PS5, or Switch."
+          },
+          "recommended": {
+            "type": "boolean",
+            "description": "Whether the user recommends the game."
+          },
+          "difficulty": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Optional freeform difficulty note or selected difficulty mode."
+          },
+          "replayCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many times the user has replayed the game."
+          },
+          "wouldReplay": {
+            "type": "boolean",
+            "description": "Whether the user would replay the game in the future."
+          },
+          "mood": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional short vibe or mood descriptor for the play session or review."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Optional user-defined tags used for filtering, app-view organization, and post generation.",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "maxLength": 16
+          },
+          "visibility": {
+            "type": "string",
+            "knownValues": [
+              "public",
+              "private",
+              "followers"
+            ],
+            "description": "SkyLog visibility for this record."
+          },
+          "shareToBluesky": {
+            "type": "boolean",
+            "description": "Whether the user intended this log to be cross-posted to Bluesky."
+          },
+          "blueskyPostUri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the Bluesky post created from this log, if one exists."
+          },
+          "blueskyPostCid": {
+            "type": "string",
+            "description": "CID of the Bluesky post created from this log, if one exists."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The timestamp when this log was created."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The timestamp when this log was last updated."
+          },
+          "blueskyReplyUri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the stats reply associated with this Bluesky share."
+          },
+          "blueskyReplyCid": {
+            "type": "string",
+            "description": "CID of the stats reply associated with this Bluesky share."
+          }
+        }
+      }
+    }
+  }
+}

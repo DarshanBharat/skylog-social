@@ -1,0 +1,20 @@
+# Caddyfile - Production Configuration for Skylog on OCI ARM VM
+# Provides HTTP/3 (QUIC), automatic TLS, zstd/gzip compression, and static asset offloading.
+
+{
+    # Global options
+    servers {
+        protocols h1 h2 h3
+    }
+}
+
+skylog.social, www.skylog.social {
+    encode zstd gzip
+
+    reverse_proxy 127.0.0.1:3000 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

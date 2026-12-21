@@ -1,0 +1,141 @@
+{
+  "lexicon": 1,
+  "id": "social.skylog.group.lobby",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A multiplayer lobby or group finder post for coordinating players around a game.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["gameId", "gameTitle", "title", "platform", "visibility", "maxPlayers", "createdAt", "updatedAt"],
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "description": "Canonical game identifier."
+          },
+          "gameTitle": {
+            "type": "string",
+            "description": "Game title snapshot."
+          },
+          "gamePoster": {
+            "type": "string",
+            "description": "Optional cover art snapshot for app-view cards."
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "Short lobby headline."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Lobby notes, expectations, or goals."
+          },
+          "platform": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Target platform or cross-play grouping."
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional geographic region or server area."
+          },
+          "maxPlayers": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 64,
+            "description": "Maximum lobby capacity."
+          },
+          "micRequired": {
+            "type": "boolean",
+            "description": "Whether voice chat is expected."
+          },
+          "voiceLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional Discord or voice channel URL."
+          },
+          "visibility": {
+            "type": "string",
+            "knownValues": ["public", "followers", "private"],
+            "description": "Audience for lobby discovery."
+          },
+          "status": {
+            "type": "string",
+            "knownValues": ["open", "full", "in-progress", "closed"],
+            "description": "Current state of the lobby."
+          },
+          "hostName": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Display name snapshot for the current lobby host."
+          },
+          "hostAvatar": {
+            "type": "string",
+            "description": "Avatar URL snapshot for the current lobby host."
+          },
+          "currentPlayers": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64,
+            "description": "Current member count snapshot."
+          },
+          "members": {
+            "type": "array",
+            "maxLength": 64,
+            "items": {
+              "type": "object",
+              "required": ["name", "handle", "avatar", "isReady", "isHost"],
+              "properties": {
+                "name": { "type": "string", "maxLength": 128 },
+                "handle": { "type": "string", "maxLength": 253 },
+                "avatar": { "type": "string" },
+                "isReady": { "type": "boolean" },
+                "isHost": { "type": "boolean" }
+              }
+            },
+            "description": "Current lobby members."
+          },
+          "lobbyChat": {
+            "type": "array",
+            "maxLength": 200,
+            "items": {
+              "type": "object",
+              "required": ["id", "username", "handle", "avatar", "text", "timestamp"],
+              "properties": {
+                "id": { "type": "string", "maxLength": 128 },
+                "username": { "type": "string", "maxLength": 128 },
+                "handle": { "type": "string", "maxLength": 253 },
+                "avatar": { "type": "string" },
+                "text": { "type": "string", "maxLength": 1000 },
+                "timestamp": { "type": "string", "maxLength": 64 },
+                "replyTo": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string", "maxLength": 128 },
+                    "username": { "type": "string", "maxLength": 128 },
+                    "handle": { "type": "string", "maxLength": 253 },
+                    "text": { "type": "string", "maxLength": 1000 }
+                  },
+                  "description": "Optional quoted message target for threaded chat replies."
+                }
+              }
+            },
+            "description": "Recent coordination messages for the lobby."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
+

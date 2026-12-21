@@ -1,0 +1,24 @@
+services:
+  app:
+    image: ${SKYLOG_IMAGE:-skylog-local:latest}
+    container_name: skylog-app
+    restart: unless-stopped
+    network_mode: host
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 127.0.0.1
+      PORT: 3000
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-5}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --header='X-Forwarded-Proto: https' -O /dev/null http://127.0.0.1:3000/api/time || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 9
+      start_period: 20s
+    stop_grace_period: 20s
